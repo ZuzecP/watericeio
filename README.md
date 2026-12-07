@@ -18,7 +18,7 @@ Water left on the rice after rinsing counts toward the target, so the rinse does
 
 Grams of total water per gram of dry rice, for rinsed rice.
 
-| Rice | Preference | Rice cooker | Hob and oven |
+| Rice | Preference | Rice cooker | Hob or oven |
 |---|---|---|---|
 | Jasmine | Fluffy | 1.40 | 1.65 |
 | Jasmine | Grainy | 1.25 | 1.45 |
@@ -30,7 +30,7 @@ Grams of total water per gram of dry rice, for rinsed rice.
 | Short grain | Soft | 1.40 | 1.55 |
 | Short grain | Firm | 1.30 | 1.45 |
 
-Hob and oven assume a fully covered pot that lets only a little steam escape; for the oven, the water goes in boiling.
+Hob or oven assumes a fully covered pot that lets only a little steam escape; for the oven, the water goes in boiling.
 
 These are starting values. Where each one comes from, and how sure it is, is in `docs/sources.md`.
 
@@ -40,6 +40,7 @@ These are starting values. Where each one comes from, and how sure it is, is in 
 |---|---|
 | `index.html`, `style.css`, `app.js` | The page. `app.js` only wires the form to `rice.js`. |
 | `rice.js` | The ratio table and the calculation. No page code. |
+| `icon.svg`, `apple-touch-icon.png`, `manifest.webmanifest` | The home-screen icon. The PNG is the SVG at 180 px, for iPhone. |
 | `test/rice.test.js` | Tests for `rice.js`. |
 | `docs/sources.md` | Where every ratio comes from. |
 
@@ -71,7 +72,7 @@ Then open http://localhost:8421.
 
 To add a rice, add it to every method in `RATIOS` and to a group in `TYPE_GROUPS`. To add a method, add a key to `RATIOS` that lists every rice. The page builds its options from the table.
 
-When `style.css` or `app.js` changes, bump the `?v=` number on the two lines in `index.html`.
+When `style.css`, `app.js` or `rice.js` changes, bump the `?v=` number on the two lines in `index.html` and on the `rice.js` import in `app.js`.
 
 ## Limitations
 

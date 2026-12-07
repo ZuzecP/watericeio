@@ -1,12 +1,14 @@
 // Wires the form to rice.js. All numbers come from there.
-import { RATIOS, TYPE_GROUPS, parseRice, calculate, formatRatio } from './rice.js';
+// Bump ?v= here together with the two lines in index.html.
+import { RATIOS, TYPE_GROUPS, parseRice, calculate, formatRatio } from './rice.js?v=3.0';
 
 const EMPTY = '–';
 const STORAGE_KEY = 'watericeio';
 
 const riceInput = document.getElementById('rice');
 const typeSelect = document.getElementById('type');
-const results = document.getElementById('results');
+const typeLabel = document.getElementById('type-label');
+const targetUnit = document.getElementById('target-unit');
 const groups = {
   preference: document.getElementById('preference'),
   method: document.getElementById('method'),
@@ -83,7 +85,7 @@ function renderTypes(preferred) {
         ...group.types.map((type) => {
           const option = document.createElement('option');
           option.value = type;
-          option.textContent = `${label(type)} rice`;
+          option.textContent = label(type);
           return option;
         }),
       );
@@ -98,15 +100,9 @@ function renderPreferences(preferred) {
   renderToggle('preference', Object.keys(RATIOS[selected('method')][typeSelect.value]), preferred);
 }
 
-// A select is as wide as its longest option. Shrink it to the chosen one so the sentence stays on one line.
-const probe = document.createElement('span');
-probe.className = 'select-probe';
-probe.setAttribute('aria-hidden', 'true');
-typeSelect.after(probe);
-
-function fitTypeSelect() {
-  probe.textContent = typeSelect.selectedOptions[0]?.textContent ?? '';
-  typeSelect.style.width = `${Math.ceil(probe.getBoundingClientRect().width)}px`;
+// The pill shows the chosen rice; the invisible select over it does the picking.
+function showType() {
+  typeLabel.textContent = label(typeSelect.value);
 }
 
 function update() {
@@ -124,10 +120,8 @@ function update() {
   const isInvalid = rice === null && riceInput.value.trim() !== '';
   riceInput.setAttribute('aria-invalid', String(isInvalid));
 
-  // The results appear with the first valid amount and stay from then on.
-  if (result) results.hidden = false;
-
-  outputs.target.textContent = result ? `${result.target} g` : EMPTY;
+  outputs.target.textContent = result ? result.target : EMPTY;
+  targetUnit.hidden = !result;
   outputs.water.textContent = result ? `${result.water} g` : EMPTY;
   outputs.ratio.textContent = result ? formatRatio(result.ratio) : EMPTY;
 }
@@ -136,11 +130,11 @@ const remembered = loadChoices();
 renderToggle('method', Object.keys(RATIOS), remembered.method);
 renderTypes(remembered.type);
 renderPreferences(remembered.preference);
-fitTypeSelect();
+showType();
 
 typeSelect.addEventListener('change', () => {
   renderPreferences();
-  fitTypeSelect();
+  showType();
   saveChoices();
   update();
 });

@@ -9,16 +9,7 @@
 
 // Generic long grain cooks like basmati.
 const LONG_GRAIN_RICE_COOKER = { fluffy: 1.9, grainy: 1.65 };
-const LONG_GRAIN_HOB = { fluffy: 2.0, grainy: 1.8 };
-
-// Hob and oven use the same water: a tightly covered pot, and for the oven boiling water to start.
-const HOB_AND_OVEN = {
-  jasmine: { fluffy: 1.65, grainy: 1.45 },
-  basmati: LONG_GRAIN_HOB,
-  'long-grain': LONG_GRAIN_HOB,
-  sushi: { rolling: 1.4, onigiri: 1.5, poke: 1.45 },
-  'short-grain': { soft: 1.55, firm: 1.45 },
-};
+const LONG_GRAIN_HOB_OR_OVEN = { fluffy: 2.0, grainy: 1.8 };
 
 export const RATIOS = {
   'rice-cooker': {
@@ -28,8 +19,14 @@ export const RATIOS = {
     sushi: { rolling: 1.25, onigiri: 1.35, poke: 1.3 },
     'short-grain': { soft: 1.4, firm: 1.3 },
   },
-  hob: HOB_AND_OVEN,
-  oven: HOB_AND_OVEN,
+  // Hob and oven take the same water: a tightly covered pot, and for the oven boiling water to start.
+  'hob-or-oven': {
+    jasmine: { fluffy: 1.65, grainy: 1.45 },
+    basmati: LONG_GRAIN_HOB_OR_OVEN,
+    'long-grain': LONG_GRAIN_HOB_OR_OVEN,
+    sushi: { rolling: 1.4, onigiri: 1.5, poke: 1.45 },
+    'short-grain': { soft: 1.55, firm: 1.45 },
+  },
 };
 
 // Headings in the rice pick-list. Every type appears in exactly one group, in table order.

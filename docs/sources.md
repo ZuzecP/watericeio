@@ -106,7 +106,7 @@ Sources disagree with each other more than rice types differ within one source (
 
 Assumed conditions: a heavy pot or dish, fully covered so that only a little steam escapes, lid kept on. For the oven, the water goes in boiling.
 
-**Oven = hob.** S12 and S15 both use the same water for the stovetop and the oven under those conditions. One table serves both methods. No source covers Japanese short grain in the oven; the same rule is applied there without a source.
+**Oven = hob.** S12 and S15 both use the same water for the stovetop and the oven under those conditions. On the page they are one option, Hob or oven. No source covers Japanese short grain in the oven; the same rule is applied there without a source.
 
 **Hob against rice cooker.** S1 gives 1.5 for a pot against 1.3 to 1.4 for a rice cooker, about 0.15 more. Western sources use the same cup amounts for both. The hob values below sit 0.10 to 0.25 above the rice cooker values.
 
