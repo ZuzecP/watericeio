@@ -2,53 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0f0d" media="(prefers-color-scheme: dark)">
   <title>Watericeio</title>
-  <!-- Bump ?v= on both lines when style.css or app.js changes. -->
-  <link rel="stylesheet" href="style.css?v=2.0">
-  <script type="module" src="app.js?v=2.0"></script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Bump ?v= on both lines and on the rice.js import in app.js when style.css, app.js or rice.js changes. -->
+  <link rel="stylesheet" href="style.css?v=3.0">
+  <script type="module" src="app.js?v=3.0"></script>
 </head>
 <body>
   <main>
-    <h1>Wate<span class="rice">rice</span>io</h1>
-    <p class="tagline">Just right water rice ratio</p>
+    <header>
+      <h1>Wate<span class="rice">rice</span>io</h1>
+      <p class="tagline">Just the right water : rice ratio</p>
+    </header>
 
     <form id="form" novalidate>
-      <!-- Reads as a sentence: "270 grams of Jasmine rice". -->
+      <!-- Reads as a sentence: "270 g of Jasmine rice". Wraps between the two phrases when it does not fit. -->
       <div class="sentence">
-        <input id="rice" name="rice" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0" aria-label="Dry rice in grams">
-        <span>grams of</span>
-        <span class="select">
-          <select id="type" name="type" aria-label="Rice"></select>
+        <span class="phrase">
+          <label class="pill">
+            <input id="rice" name="rice" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0" aria-label="Dry rice in grams">
+            <span class="muted">g</span>
+          </label>
+          <span class="muted">of</span>
+        </span>
+        <span class="phrase">
+          <label class="pill pick">
+            <span id="type-label"></span>
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="muted" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg>
+            <select id="type" name="type" aria-label="Rice"></select>
+          </label>
+          <span class="muted">rice</span>
         </span>
       </div>
 
-      <!-- Hidden until the first valid amount; app.js reveals it and it then stays. -->
-      <section class="results" id="results" aria-live="polite" hidden>
-        <div class="result target">
-          <span class="result-label">Target weight</span>
-          <output id="target" for="rice">–</output>
-        </div>
-        <div class="result">
-          <span class="result-label">Water</span>
-          <output id="water" for="rice">–</output>
-        </div>
-        <div class="result">
-          <span class="result-label">Ratio</span>
-          <output id="ratio">–</output>
+      <section class="result" aria-live="polite">
+        <span class="result-label">Target weight</span>
+        <p class="target"><output id="target" for="rice">–</output><span id="target-unit" hidden> g</span></p>
+        <div class="chips">
+          <span class="chip"><span class="muted">Water</span> <output id="water" for="rice">–</output></span>
+          <span class="chip"><span class="muted">Ratio</span> <output id="ratio">–</output></span>
         </div>
       </section>
 
-      <fieldset class="toggle">
-        <legend class="visually-hidden">Preference</legend>
-        <div class="options" id="preference"></div>
-      </fieldset>
-
-      <fieldset class="toggle">
-        <legend class="visually-hidden">Method</legend>
-        <div class="options" id="method"></div>
-      </fieldset>
+      <div class="panel">
+        <fieldset class="toggle">
+          <legend class="visually-hidden">Preference</legend>
+          <div class="options" id="preference"></div>
+        </fieldset>
+        <fieldset class="toggle">
+          <legend class="visually-hidden">Method</legend>
+          <div class="options" id="method"></div>
+        </fieldset>
+      </div>
     </form>
   </main>
 </body>

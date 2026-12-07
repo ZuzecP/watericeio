@@ -17,8 +17,7 @@ const RICE_COOKER = [
   ['short-grain', 'firm', 1.3, 390, 204],
 ];
 
-// Hob and oven share one set of ratios (see docs/sources.md).
-const HOB_AND_OVEN = [
+const HOB_OR_OVEN = [
   ['jasmine', 'fluffy', 1.65, 495, 259],
   ['jasmine', 'grainy', 1.45, 435, 228],
   ['basmati', 'fluffy', 2.0, 600, 314],
@@ -34,8 +33,7 @@ const HOB_AND_OVEN = [
 
 const EXPECTED = {
   'rice-cooker': RICE_COOKER,
-  hob: HOB_AND_OVEN,
-  oven: HOB_AND_OVEN,
+  'hob-or-oven': HOB_OR_OVEN,
 };
 
 const METHOD = 'rice-cooker';
@@ -61,7 +59,7 @@ for (const [method, combinations] of Object.entries(EXPECTED)) {
 }
 
 test('the table has exactly the expected methods and combinations', () => {
-  assert.deepEqual(Object.keys(RATIOS), ['rice-cooker', 'hob', 'oven']);
+  assert.deepEqual(Object.keys(RATIOS), ['rice-cooker', 'hob-or-oven']);
   for (const [method, combinations] of Object.entries(EXPECTED)) {
     const found = [];
     for (const [type, preferences] of Object.entries(RATIOS[method])) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.0 (2026-12-07)
+
+A new look, made for the phone's home screen.
+
+### Added
+- A dark theme next to the light one; the page follows the phone's setting.
+- A home-screen icon: a steaming bowl of rice. A shortcut added before this version may need adding again to show it.
+
+### Changed
+- Glass design on one screen, with no scrolling. The options sit at the bottom, within reach of the thumb.
+- The claim reads "Just the right water : rice ratio".
+- The result is always on screen and shows "–" until the amount is valid.
+- Hob and oven are one option, "Hob or oven": they always gave the same water. A remembered hob or oven choice starts on Rice cooker.
+
 ## v2.0 (2026-11-13)
 
 Two more methods, two more rice types and a new page layout.
